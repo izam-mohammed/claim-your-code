@@ -5,8 +5,8 @@ go 1.26.0
 require (
 	github.com/charmbracelet/huh v1.0.1
 	github.com/fatih/color v1.19.0
-	github.com/go-git/go-git/v5 v5.19.4
-	golang.org/x/crypto v0.60.0
+	github.com/go-git/go-git/v5 v5.19.5
+	golang.org/x/crypto v0.62.0
 )
 
 require (
@@ -49,9 +49,9 @@ require (
 	github.com/skeema/knownhosts v1.3.1 // indirect
 	github.com/xanzy/ssh-agent v0.3.3 // indirect
 	github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 )
