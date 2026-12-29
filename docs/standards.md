@@ -3,8 +3,8 @@
 Recorded on 22/10/2026 from what the repository already runs. There is no
 single check command yet; `plans/01-quality-gates.md` adds `make check` and
 a coverage floor, and updates this file when it lands. Until then a change
-is done when the commands below pass locally and the Security workflow is
-green on its pull request.
+is done when the commands below pass locally. The security scan runs at
+release, not on the pull request.
 
 ## Toolchain
 
@@ -24,10 +24,10 @@ green on its pull request.
 | Types | the Go compiler | `go.mod` | `make build` | builds |
 | Unit tests | `go test` | none | `make test` (`go test ./...`) | all pass |
 | Coverage | `go test -coverprofile` | none | `go test -coverprofile=cover.out ./... && go tool cover -func=cover.out` | no floor yet; 96.1 % on 22/10/2026 |
-| Dependency audit | osv-scanner and govulncheck, in the shared gate | `.github/workflows/security.yml` | on every PR | reports, does not block |
-| Static analysis | semgrep (`p/golang` and the default packs), in the shared gate | same | on every PR | reports, does not block |
-| Workflow audit | zizmor, in the shared gate | same | on every PR | reports, does not block |
-| Secret scan | gitleaks | `.gitleaksignore`, `.pre-commit-config.yaml` | pre-commit hook; the shared gate on every PR | no findings; blocks the merge |
+| Dependency audit | osv-scanner and govulncheck, in the shared gate | `.github/workflows/release.yml` | at release; by hand with `security.yml` | reports, does not block |
+| Static analysis | semgrep (`p/golang` and the default packs) and CodeQL, in the shared gate | same | same | reports, does not block |
+| Workflow audit | zizmor, in the shared gate | same | same | reports, does not block |
+| Secret scan | gitleaks | `.gitleaksignore`, `.pre-commit-config.yaml` | pre-commit hook; the shared gate at release | no findings; blocks the release |
 | Build | `go build` | none | `make build` | builds `bin/claim` |
 | Release config | GoReleaser | `.goreleaser.yml` | `make snapshot` (`goreleaser build --snapshot --clean`) | builds every target |
 
@@ -60,11 +60,12 @@ layer in `cmd/claim/` is tested too. One test:
 
 ## CI
 
-- `.github/workflows/security.yml`: the shared gate on every pull request
-  and weekly; stage 1 (secrets) blocks.
+- `.github/workflows/security.yml`: the shared gate, run by hand only
+  (`gh workflow run security.yml --ref <branch>`).
 - `.github/workflows/ci.yml`: test, vet and build on ubuntu, macos and
   windows, run by hand only (`gh workflow run ci.yml --ref <branch>`).
-- `.github/workflows/release.yml`: goreleaser on a `v*` tag.
+- `.github/workflows/release.yml`: the shared gate, then goreleaser, on a
+  `v*` tag; stage 1 (secrets) blocks the release.
 
 ## Decided
 

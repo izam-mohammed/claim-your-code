@@ -1,9 +1,8 @@
 name: Security
 
+# Run by hand only. A release runs the same scan first, see release.yml.
 on:
-  pull_request:
-  schedule:
-    - cron: '17 3 * * 1'
+  workflow_dispatch:
 
 permissions: {}
 
@@ -11,8 +10,8 @@ jobs:
   scan:
     permissions:
       contents: read
-      pull-requests: write
-    uses: izam-mohammed/.github/.github/workflows/security-scan.yml@ff76c481a8178b302451b9523454310722fb9465 # main
+    uses: izam-mohammed/.github/.github/workflows/security-scan.yml@f70db1b99c495ebe9c560b0ce34bde1a385f38fb # main
     with:
       ecosystem: go
       go-version: '1.26'
+      codeql-languages: '["go","actions"]'
